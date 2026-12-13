@@ -1,0 +1,71 @@
+{
+  "input": {
+    "model": "m",
+    "max_tokens": 1,
+    "stream": true,
+    "system": [
+      {
+        "type": "text",
+        "text": "bbb note"
+      },
+      {
+        "type": "text",
+        "text": "aaa rules"
+      }
+    ],
+    "tools": [
+      {
+        "name": "Zeta"
+      },
+      {
+        "name": "Alpha"
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "hi"
+      }
+    ]
+  },
+  "output": {
+    "model": "m",
+    "max_tokens": 1,
+    "stream": true,
+    "system": [
+      {
+        "type": "text",
+        "text": "aaa rules"
+      },
+      {
+        "type": "text",
+        "text": "bbb note"
+      }
+    ],
+    "tools": [
+      {
+        "name": "Alpha"
+      },
+      {
+        "name": "Zeta",
+        "cache_control": {
+          "type": "ephemeral"
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "hi",
+            "cache_control": {
+              "type": "ephemeral"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

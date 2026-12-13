@@ -1,0 +1,65 @@
+{
+  "name": "@polymerix-labs/ctxcost",
+  "version": "0.2.1",
+  "description": "Local context-cost interceptor for AI coding agents \u2014 measure and reduce Anthropic API token spend",
+  "type": "module",
+  "bin": {
+    "ctxcost": "dist/src/cli.js"
+  },
+  "files": [
+    "dist/src",
+    "dist/bench",
+    "LICENSE",
+    "LICENSE-ENGINE",
+    "README.md",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepublishOnly": "npm run build && chmod +x dist/src/cli.js",
+    "start": "node dist/src/cli.js start",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "doctor": "node dist/src/cli.js doctor",
+    "index": "node dist/src/cli.js index",
+    "bench:latency": "node dist/bench/latency.js",
+    "bench:ab": "node dist/bench/ab.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "anthropic",
+    "claude",
+    "llm",
+    "tokens",
+    "cost",
+    "proxy",
+    "ai-coding",
+    "context-window",
+    "prompt-caching",
+    "developer-tools"
+  ],
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dreynxt/ctxcost"
+  },
+  "homepage": "https://github.com/dreynxt/ctxcost",
+  "bugs": "https://github.com/dreynxt/ctxcost/issues",
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^20.19.0",
+    "typescript": "^5.9.0"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "ignore": "^7.0.17",
+    "tree-sitter": "^0.22.4",
+    "tree-sitter-kotlin": "^0.3.8",
+    "tree-sitter-swift": "^0.7.1",
+    "tree-sitter-typescript": "^0.23.2"
+  }
+}
